@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>至臻 魅惑女巫 厄运小姐（2022）· 3D 模型</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0b0f14; color: #cfd8e3; font: 13px/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; overscroll-behavior: none; }
+  .app { display: flex; flex-direction: column; width: 100%; height: 100vh; height: 100dvh; }
+  .stage { flex: 1 1 auto; min-height: 0; position: relative; background: #0b0f14; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .bar { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px calc(14px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); background: #0e141b; border-top: 1px solid #1c2633; }
+  .bar-main { display: flex; align-items: center; gap: 10px; width: 100%; }
+  .title { flex: 1 1 auto; min-width: 0; color: #f0d58a; font-weight: 600; }
+  .t-short { display: none; }
+  .more { display: none; flex: 0 0 auto; margin: 0; padding: 4px 10px; border: 1px solid #2a394b; border-radius: 999px; background: #16202b; color: #cfd8e3; font: inherit; font-size: 11px; line-height: 1.4; cursor: pointer; }
+  .more:active { background: #1d2a38; }
+  .bar-extra { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .hint { color: #7f8ea3; }
+  .hint-touch { display: none; }
+  .bar a { padding: 6px 0; color: #8ab4ff; text-decoration: underline; text-underline-offset: 2px; }
+  .bar a:hover { color: #b9d2ff; }
+
+  @media (max-width: 720px), (pointer: coarse) and (max-width: 900px) {
+    .bar { gap: 2px 8px; padding-top: 6px; font-size: 11px; line-height: 1.45; }
+    .title { overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+    .t-full { display: none; }
+    .t-short { display: inline; }
+    .more { display: inline-block; }
+    .bar-extra { display: none; }
+    .bar.open .bar-extra { display: flex; padding-top: 4px; }
+    .hint-screen { display: none; }
+    .hint-touch { display: inline; }
+    .bar a { padding: 4px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <iframe
+      src="https://lolskin.info/embed/21033?lang=zh-cn&amp;bg=studio&amp;light=studio&amp;stage=ring&amp;cam=front&amp;angles=1&amp;spinBtn=1&amp;resetBtn=1&amp;bgToggle=1&amp;shot=1&amp;zoom=1&amp;pan=1&amp;anims=1"
+      title="至臻 魅惑女巫 厄运小姐（2022）3D 模型 - lolskin.info"
+      loading="eager"
+      allow="fullscreen; autoplay"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <div class="bar" id="bar">
+    <div class="bar-main">
+      <span class="title">
+        <span class="t-full">至臻 魅惑女巫 厄运小姐（2022）· 3D 模型</span>
+        <span class="t-short">至臻 魅惑女巫 厄运小姐（2022）</span>
+      </span>
+      <button class="more" type="button" aria-expanded="false" aria-controls="barExtra">说明</button>
+    </div>
+    <div class="bar-extra" id="barExtra">
+      <span class="hint"><span class="hint-screen">左键拖动旋转 · 右键拖动平移 · 滚轮缩放 · 双击重置；左下角切换动作/视角，右上角旋转 / 截图 / 全屏</span><span class="hint-touch">单指拖动旋转 · 双指缩放/平移；左下角切动作与视角，右上角全屏</span></span>
+      <a href="https://lolskin.info/zh-cn/skin/21033" target="_blank" rel="noopener">在 lolskin.info 查看</a>
+      <a href="./compare.html">⇄ 双皮肤 3D 对比窗口</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var bar = document.getElementById('bar');
+  var btn = bar.querySelector('.more');
+  btn.addEventListener('click', function () {
+    var open = bar.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '收起' : '说明';
+  });
+})();
+</script>
+</body>
+</html>
