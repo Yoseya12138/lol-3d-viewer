@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>3D 模型对比 · 至臻 魅惑女巫 厄运小姐（2022）⇄ 至臻 魅惑女巫 厄运小姐</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #090d12; color: #cfd8e3; font: 13px/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; overscroll-behavior: none; }
+  .app { display: flex; flex-direction: column; width: 100%; height: 100vh; height: 100dvh; }
+  .stage { flex: 1 1 auto; min-height: 0; position: relative; background: #090d12; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .bar { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px calc(14px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); background: #0e141b; border-top: 1px solid #1c2633; }
+  .bar-main { display: flex; align-items: center; gap: 10px; width: 100%; }
+  .title { flex: 1 1 auto; min-width: 0; color: #f0d58a; font-weight: 600; }
+  .t-short { display: none; }
+  .more { display: none; flex: 0 0 auto; margin: 0; padding: 4px 10px; border: 1px solid #2a394b; border-radius: 999px; background: #16202b; color: #cfd8e3; font: inherit; font-size: 11px; line-height: 1.4; cursor: pointer; }
+  .more:active { background: #1d2a38; }
+  .bar-extra { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .hint { color: #7f8ea3; }
+  .hint-touch { display: none; }
+  .bar a { padding: 6px 0; color: #8ab4ff; text-decoration: underline; text-underline-offset: 2px; }
+  .bar a:hover { color: #b9d2ff; }
+
+  @media (max-width: 720px), (pointer: coarse) and (max-width: 900px) {
+    .bar { gap: 2px 8px; padding-top: 6px; font-size: 11px; line-height: 1.45; }
+    .title { overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+    .t-full { display: none; }
+    .t-short { display: inline; }
+    .more { display: inline-block; }
+    .bar-extra { display: none; }
+    .bar.open .bar-extra { display: flex; padding-top: 4px; }
+    .hint-screen { display: none; }
+    .hint-touch { display: inline; }
+    .bar a { padding: 4px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <iframe
+      id="frame"
+      src="https://lolskin.info/embed/compare?left=21033&amp;right=21020&amp;lang=zh-cn&amp;cam=front&amp;anims=1&amp;angles=1&amp;resetBtn=1&amp;bgToggle=1&amp;shot=1&amp;zoom=1&amp;pan=1&amp;swapBtn=1"
+      title="3D 模型对比：至臻 魅惑女巫 厄运小姐（2022）与 至臻 魅惑女巫 厄运小姐 - lolskin.info"
+      loading="eager"
+      allow="fullscreen; autoplay"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <div class="bar" id="bar">
+    <div class="bar-main">
+      <span class="title">
+        <span class="t-full">3D 模型对比 · 至臻 魅惑女巫 厄运小姐（2022） ⇄ 至臻 魅惑女巫 厄运小姐</span>
+        <span class="t-short">3D 对比 · 至臻 魅惑女巫 2022 ⇄ 2019</span>
+      </span>
+      <button class="more" type="button" aria-expanded="false" aria-controls="barExtra">说明</button>
+    </div>
+    <div class="bar-extra" id="barExtra">
+      <span class="hint"><span class="hint-screen">左侧 21033（2022 版）· 右侧 21020（2019 原版）；顶部「同步」联动视角，放大 / 缩小 / 重置 / 全屏，左下角可切换动作与视角</span><span class="hint-touch">左 2022 版 · 右 2019 原版；单指旋转 · 双指缩放，顶部可开/关同步，左下角切视角，横屏看得更宽</span></span>
+      <a id="fullLink" href="https://lolskin.info/zh-cn/compare?left=21033&amp;right=21020" target="_blank" rel="noopener">在 lolskin.info 打开完整对比页</a>
+      <a href="./index.html">← 单个皮肤 3D 查看器</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var bar = document.getElementById('bar');
+  var btn = bar.querySelector('.more');
+  btn.addEventListener('click', function () {
+    var open = bar.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '收起' : '说明';
+  });
+
+  // 支持 compare.html?left=21033&right=21020 自定义对比的皮肤
+  var q = new URLSearchParams(location.search);
+  var left = /^\d+$/.test(q.get('left') || '') ? q.get('left') : '21033';
+  var right = /^\d+$/.test(q.get('right') || '') ? q.get('right') : '21020';
+  if (left === '21033' && right === '21020') return;
+  var p = new URLSearchParams({
+    left: left, right: right, lang: 'zh-cn', cam: 'front',
+    anims: '1', angles: '1', resetBtn: '1', bgToggle: '1',
+    shot: '1', zoom: '1', pan: '1', swapBtn: '1'
+  });
+  document.getElementById('frame').src = 'https://lolskin.info/embed/compare?' + p.toString();
+  document.getElementById('fullLink').href = 'https://lolskin.info/zh-cn/compare?left=' + left + '&right=' + right;
+  bar.querySelector('.hint-screen').textContent = '左侧 ' + left + ' · 右侧 ' + right + '；顶部「同步」联动视角，放大 / 缩小 / 重置 / 全屏，左下角可切换动作与视角';
+  bar.querySelector('.hint-touch').textContent = '左 ' + left + ' · 右 ' + right + '；单指旋转 · 双指缩放，顶部可开/关同步，左下角切视角，横屏看得更宽';
+})();
+</script>
+</body>
+</html>
